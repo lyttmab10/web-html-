@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>สาขาวิชา วิศวกรรมซอฟต์แวร์ - Demo</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+		<header>
+			<div class="wrap">
+						<div class="site-brand">
+							<!-- home icon: clicking navigates to home. Place your icon at img/home-icon.png -->
+							<a href="#home" onclick="event.preventDefault();navigate('home')" title="หน้าแรก">
+								<img id="site-logo" class="home-icon" src="img/home-banner.png" alt="หน้าแรก" onerror="this.onerror=null;this.src='logo.svg'">
+							</a>
+						</div>
+						<nav id="top-nav" aria-label="Main navigation"></nav>
+						<div id="hdr-actions"></div>
+			</div>
+		</header>
+
+	<main class="container">
+		<div id="app"></div>
+	</main>
+
+	<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+:root{
+	/* Maroon / แดงเลือดหมู theme */
+	--bg:#f5f7fb; --card:#ffffff; --muted:#667085; --accent:#8b1a1a; --accent-2:#6b0f0f; --success:#059669; --danger:#b91c1c; --radius:10px; --container:1100px;
+	--shadow: 0 6px 18px rgba(16,24,40,0.06);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;margin:0;background:var(--bg);color:#0f172a;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(90deg,#6b0f0f 0%, #8b1a1a 100%); color:#fff;padding:18px 0;box-shadow:var(--shadow)}
+header .wrap{max-width:var(--container);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;white-space:nowrap}
+header h1{margin:0;font-size:1.1rem;letter-spacing:0.2px}
+
+/* site brand/logo */
+.site-brand{display:inline-flex;flex-direction:column;gap:2px}
+#site-logo{height:48px;width:auto;display:block}
+/* home/logo sizing: allow larger square logos but keep them constrained */
+.home-icon{height:auto;width:auto;max-height:48px;object-fit:contain;border-radius:8px}
+
+/* top navigation inside header */
+/* top-nav: prevent wrapping into two lines; allow horizontal scroll on small widths */
+#top-nav{display:flex;align-items:center;gap:8px;margin-left:12px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;flex:1 1 auto}
+#top-nav::-webkit-scrollbar{display:none}
+#top-nav a{color:rgba(255,255,255,0.92);text-decoration:none;padding:6px 8px;border-radius:8px;font-weight:600;font-size:0.92rem;flex:0 0 auto}
+#top-nav a:hover{background:rgba(255,255,255,0.06)}
+
+/* small fade at the right edge for when nav scrolls (visual affordance) */
+header .wrap{position:relative}
+header .wrap::after{content:'';position:absolute;top:0;right:0;width:60px;height:100%;pointer-events:none;background:linear-gradient(90deg, rgba(139,26,26,0) 0%, rgba(139,26,26,0.35) 60%, rgba(139,26,26,0.8) 100%);border-top-right-radius:12px;border-bottom-right-radius:12px}
+
+/* ensure header actions don't wrap */
+#hdr-actions{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto}
+/* active nav state */
+#top-nav a.active{background:rgba(255,255,255,0.14);box-shadow:inset 0 -2px 0 rgba(0,0,0,0.06);}
+
+@media (max-width:900px){
+	#top-nav{display:none}
+}
+
+.container{max-width:var(--container);margin:28px auto;padding:20px}
+
+/* layout */
+.grid{display:grid;grid-template-columns:1fr 340px;gap:20px}
+@media (max-width:900px){ .grid{grid-template-columns:1fr} }
+
+/* cards */
+.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);border:1px solid rgba(15,23,42,0.03)}
+.muted{color:var(--muted);font-size:0.95rem}
+
+/* forms */
+form{display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;font-weight:600;font-size:0.95rem;color:#061826}
+input,select,textarea{margin-top:8px;padding:10px 12px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);background:#fbfdff}
+textarea{min-height:100px}
+.row{display:flex;gap:12px}
+.row .col{flex:1}
+
+button{padding:10px 14px;border-radius:10px;border:none;background:var(--accent-2);color:white;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent-2);border:1px solid rgba(3,102,214,0.12)}
+button.small{padding:6px 8px;font-size:0.9rem}
+.link{background:none;border:none;color:var(--accent-2);cursor:pointer;padding:0;font-weight:600}
+
+nav a{display:inline-block;margin-right:10px;color:var(--accent-2);text-decoration:none;font-weight:600}
+
+table{width:100%;border-collapse:collapse;font-size:0.95rem}
+th,td{padding:10px;border-bottom:1px solid rgba(15,23,42,0.04);text-align:left}
+
+.header-actions{display:flex;align-items:center;gap:10px}
+.user-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);padding:8px 10px;border-radius:999px}
+.admin-badge{background:#3a0a0a;color:white;padding:4px 8px;border-radius:999px;font-size:0.8rem}
+
+/* avatar styles */
+.hdr-avatar{width:36px;height:36px;object-fit:cover;border-radius:999px;border:2px solid rgba(255,255,255,0.08)}
+.profile-preview{width:84px;height:84px;object-fit:cover;border-radius:12px}
+
+/* circular thumbnail for lecturers */
+.thumb-circle{width:84px;height:84px;object-fit:cover;border-radius:50%;display:inline-block}
+.thumb-circle.small{width:48px;height:48px}
+
+/* portfolio thumbnail */
+.pf-thumb{width:120px;height:80px;object-fit:cover;border-radius:8px;border:1px solid rgba(0,0,0,0.04)}
+
+/* approval status dot */
+.status-dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle}
+.status-dot.approved{background:var(--success);box-shadow:0 0 0 4px rgba(5,150,105,0.06)}
+.status-dot.pending{background:transparent;border:2px solid rgba(15,23,42,0.08);}
+
+/* status cell: center dot and label */
+.status-cell{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#06202a}
+.status-cell .status-label{font-size:0.95rem;color:var(--muted);font-weight:600}
+
+/* small utilities */
+.h2{font-size:1.1rem;margin:0 0 8px 0}
+.muted-sm{color:var(--muted);font-size:0.9rem}
